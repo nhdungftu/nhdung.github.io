@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyễn Hoàng Dũng — Frontend Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:     #0d0d0b;
+      --ink:    #f2ede6;
+      --muted:  #a8a49c;
+      --accent: #e8703a;
+      --line:   #242420;
+      --card:   #161614;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 4rem;
+      background: rgba(13,13,11,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 0 4rem 6rem;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+    .hero-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+      opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
+    }
+    .hero-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3.2rem, 8vw, 7.5rem);
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      opacity: 0; animation: fadeUp 0.8s 0.35s forwards;
+    }
+    .hero-name em { font-style: italic; color: var(--muted); }
+    .hero-tagline {
+      margin-top: 2rem;
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 500px;
+      opacity: 0; animation: fadeUp 0.8s 0.55s forwards;
+    }
+    .hero-cta {
+      margin-top: 2.8rem;
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1.5px solid var(--accent);
+      padding-bottom: 2px;
+      opacity: 0; animation: fadeUp 0.8s 0.7s forwards;
+      transition: color 0.2s;
+    }
+    .hero-cta:hover { color: var(--accent); }
+    .hero-cta span { transition: transform 0.2s; display: inline-block; }
+    .hero-cta:hover span { transform: translateX(4px); }
+    .hero-number {
+      position: absolute; right: 4rem; bottom: 6rem;
+      font-family: 'DM Serif Display', serif;
+      font-size: 10rem;
+      color: var(--line);
+      line-height: 1;
+      user-select: none;
+      letter-spacing: -0.05em;
+    }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 6rem 4rem; border-bottom: 1px solid var(--line); }
+    .section-header {
+      display: flex; align-items: baseline; gap: 1.2rem;
+      margin-bottom: 4rem;
+    }
+    .section-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.4rem;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    /* ─── ABOUT ─── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .about-text p {
+      font-size: 1.05rem;
+      color: var(--ink);
+      margin-bottom: 1.2rem;
+    }
+    .about-text p strong { font-weight: 500; color: var(--ink); }
+    .about-meta { display: flex; flex-direction: column; gap: 1.4rem; }
+    .meta-row {
+      display: flex; justify-content: space-between;
+      padding-bottom: 1.4rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .meta-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .meta-val { font-size: 0.95rem; color: var(--ink); }
+
+    /* ─── SKILLS ─── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+    .skill-card {
+      background: var(--card);
+      padding: 2.2rem 2rem;
+      transition: background 0.2s;
+    }
+    .skill-card:hover { background: var(--accent); }
+    .skill-card:hover .skill-name,
+    .skill-card:hover .skill-items { color: #fff; }
+    .skill-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+    .skill-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem;
+      color: var(--ink);
+      margin-bottom: 0.6rem;
+      transition: color 0.2s;
+    }
+    .skill-items {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.9;
+      transition: color 0.2s;
+    }
+
+    /* ─── PROJECTS ─── */
+    .projects-list { display: flex; flex-direction: column; }
+    .project-row {
+      display: grid;
+      grid-template-columns: 60px 1fr auto;
+      align-items: center;
+      gap: 2rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      color: inherit;
+      transition: padding-left 0.2s;
+    }
+    .project-row:hover { padding-left: 0.5rem; }
+    .project-row:hover .proj-arrow { transform: translate(4px, -4px); }
+    .project-row:hover .proj-title { color: var(--accent); }
+    .proj-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+    .proj-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+      transition: color 0.2s;
+    }
+    .proj-desc { font-size: 0.92rem; color: var(--muted); }
+    .proj-tags { display: flex; gap: 0.5rem; margin-top: 0.5rem; flex-wrap: wrap; }
+    .tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 2px 8px;
+      border-radius: 2px;
+    }
+    .proj-arrow {
+      font-size: 1.2rem;
+      color: var(--muted);
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+
+    /* ─── CONTACT ─── */
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    .contact-heading {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      color: var(--ink);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .contact-heading em { font-style: italic; color: var(--muted); }
+    .contact-links { display: flex; flex-direction: column; gap: 1.2rem; }
+    .contact-link {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 1.8rem;
+      border: 1px solid var(--line);
+      background: var(--card);
+      text-decoration: none;
+      color: var(--ink);
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
+    }
+    .contact-link:hover { border-color: var(--accent); background: var(--accent); color: #fff; }
+    .contact-link:hover .cl-val { color: rgba(255,255,255,0.8); }
+    .contact-link:hover .cl-arrow { transform: translate(3px,-3px); }
+    .cl-label { font-family: 'DM Mono', monospace; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .cl-val { font-size: 0.9rem; color: var(--muted); transition: color 0.2s; }
+    .cl-arrow { transition: transform 0.2s; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 2rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-copy {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      #hero { padding: 0 1.5rem 4rem; }
+      .hero-number { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="#">N.H.Dũng</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="hero">
+    <div class="hero-label">Frontend Developer</div>
+    <h1 class="hero-name">Nguyễn<br/><em>Hoàng Dũng</em></h1>
+    <p class="hero-tagline">Xây dựng giao diện web hiện đại, tối ưu hiệu suất và trải nghiệm người dùng xuất sắc.</p>
+    <a class="hero-cta" href="#projects">Xem dự án <span>→</span></a>
+    <div class="hero-number">01</div>
+  </section>
+
+  <section id="about">
+    <div class="section-header reveal">
+      <span class="section-num">01 /</span>
+      <h2 class="section-title">About</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>Xin chào! Tôi là <strong>Nguyễn Hoàng Dũng</strong>, một Frontend Developer với niềm đam mê tạo ra những giao diện web đẹp, trực quan và hiệu suất cao.</p>
+        <p>Tôi chú trọng vào từng chi tiết nhỏ — từ animation mượt mà, typography tinh tế, đến code sạch và có thể bảo trì lâu dài.</p>
+        <p>Khi không code, tôi thích khám phá xu hướng design mới và đóng góp cho cộng đồng open source.</p>
+      </div>
+      <div class="about-meta reveal">
+        <div class="meta-row">
+          <span class="meta-label">Vị trí</span>
+          <span class="meta-val">Frontend Developer</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Kinh nghiệm</span>
+          <span class="meta-val">3+ năm</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Địa điểm</span>
+          <span class="meta-val">Hà Nội, Việt Nam</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Email</span>
+          <span class="meta-val">dungnhdev@gmail.com</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Trạng thái</span>
+          <span class="meta-val" style="color:#4ade80">● Sẵn sàng nhận việc</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-header reveal">
+      <span class="section-num">02 /</span>
+      <h2 class="section-title">Skills</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-icon">⬡</div>
+        <div class="skill-name">UI Development</div>
+        <div class="skill-items">HTML5<br/>CSS3 / Sass<br/>Tailwind CSS<br/>Responsive Design</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">◈</div>
+        <div class="skill-name">JavaScript</div>
+        <div class="skill-items">ES2022+<br/>TypeScript<br/>React / Next.js<br/>Vue.js</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">◎</div>
+        <div class="skill-name">Performance</div>
+        <div class="skill-items">Web Vitals / Lighthouse<br/>Code Splitting<br/>SEO Optimization<br/>PWA</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">△</div>
+        <div class="skill-name">Tooling</div>
+        <div class="skill-items">Vite / Webpack<br/>Git / GitHub<br/>Figma<br/>Storybook</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">□</div>
+        <div class="skill-name">Backend Basics</div>
+        <div class="skill-items">Node.js / Express<br/>REST API<br/>GraphQL<br/>Firebase</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">◇</div>
+        <div class="skill-name">Testing</div>
+        <div class="skill-items">Jest / Vitest<br/>React Testing Library<br/>Cypress<br/>Playwright</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-header reveal">
+      <span class="section-num">03 /</span>
+      <h2 class="section-title">Projects</h2>
+    </div>
+    <div class="projects-list">
+      <a class="project-row reveal" href="#" target="_blank">
+        <span class="proj-num">001</span>
+        <div>
+          <div class="proj-title">E-Commerce Dashboard</div>
+          <div class="proj-desc">Bảng điều khiển quản lý bán hàng với real-time analytics và dark mode.</div>
+          <div class="proj-tags">
+            <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Recharts</span><span class="tag">Tailwind</span>
+          </div>
+        </div>
+        <span class="proj-arrow">↗</span>
+      </a>
+      <a class="project-row reveal" href="#" target="_blank">
+        <span class="proj-num">002</span>
+        <div>
+          <div class="proj-title">Landing Page Builder</div>
+          <div class="proj-desc">Drag-and-drop editor để tạo landing page không cần code, xuất HTML tĩnh.</div>
+          <div class="proj-tags">
+            <span class="tag">Vue 3</span><span class="tag">Pinia</span><span class="tag">GSAP</span>
+          </div>
+        </div>
+        <span class="proj-arrow">↗</span>
+      </a>
+      <a class="project-row reveal" href="#" target="_blank">
+        <span class="proj-num">003</span>
+        <div>
+          <div class="proj-title">Portfolio Template</div>
+          <div class="proj-desc">Bộ template portfolio tối giản dành cho developer, đạt 100 điểm Lighthouse.</div>
+          <div class="proj-tags">
+            <span class="tag">Next.js</span><span class="tag">MDX</span><span class="tag">CSS Modules</span>
+          </div>
+        </div>
+        <span class="proj-arrow">↗</span>
+      </a>
+      <a class="project-row reveal" href="#" target="_blank">
+        <span class="proj-num">004</span>
+        <div>
+          <div class="proj-title">UI Component Library</div>
+          <div class="proj-desc">Thư viện component dùng chung với Storybook docs, hỗ trợ theming linh hoạt.</div>
+          <div class="proj-tags">
+            <span class="tag">React</span><span class="tag">Storybook</span><span class="tag">Rollup</span>
+          </div>
+        </div>
+        <span class="proj-arrow">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-header reveal">
+      <span class="section-num">04 /</span>
+      <h2 class="section-title">Contact</h2>
+    </div>
+    <div class="contact-inner">
+      <div class="reveal">
+        <h3 class="contact-heading">Hãy cùng<br/><em>làm việc</em><br/>với nhau.</h3>
+      </div>
+      <div class="contact-links reveal">
+        <a class="contact-link" href="mailto:dungnhdev@gmail.com">
+          <div>
+            <div class="cl-label">Email</div>
+            <div class="cl-val">dungnhdev@gmail.com</div>
+          </div>
+          <span class="cl-arrow">↗</span>
+        </a>
+        <a class="contact-link" href="https://github.com/nguyenhoangdung" target="_blank">
+          <div>
+            <div class="cl-label">GitHub</div>
+            <div class="cl-val">github.com/nguyenhoangdung</div>
+          </div>
+          <span class="cl-arrow">↗</span>
+        </a>
+        <a class="contact-link" href="https://linkedin.com/in/nguyenhoangdung" target="_blank">
+          <div>
+            <div class="cl-label">LinkedIn</div>
+            <div class="cl-val">linkedin.com/in/nguyenhoangdung</div>
+          </div>
+          <span class="cl-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-copy">© 2026 Nguyễn Hoàng Dũng</span>
+    <span class="footer-copy">Designed & Built with ♥</span>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
